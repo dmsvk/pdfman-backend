@@ -1,0 +1,39 @@
+service: pdfman-backend
+
+frameworkVersion: '3'
+useDotenv: true
+
+provider:
+    name: aws
+    runtime: nodejs18.x
+    region: us-east-1
+    stage: ${opt:stage, 'dev'}
+    environment:
+        NODE_ENV: production
+        ENVIRONMENT: production
+        APP_PORT: 8080
+        TZ: UTC
+
+functions:
+    api:
+        handler: lambda.handler
+        memorySize: 512
+        timeout: 30
+        events:
+            - http:
+                  path: /{proxy+}
+                  method: ANY
+                  cors: true
+            - http:
+                  path: /
+                  method: ANY
+                  cors: true
+
+plugins:
+    - serverless-offline
+
+custom:
+    serverless-offline:
+        httpPort: 3000
+        websocketPort: 3001
+        useDocker: false
