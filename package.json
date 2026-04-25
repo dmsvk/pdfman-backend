@@ -1,0 +1,39 @@
+{
+    "name": "pdfman-backend",
+    "version": "0.0.0",
+    "description": "The repo contains the source code of the pdfman's backend",
+    "homepage": "https://github.com/dmsvk/pdfman-backend#readme",
+    "bugs": {
+        "url": "https://github.com/dmsvk/pdfman-backend/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/dmsvk/pdfman-backend.git"
+    },
+    "license": "MIT",
+    "author": "kartheek542 (Kartheek Divvela)",
+    "type": "module",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "dev": "nodemon index.js",
+        "prettier": "prettier --write .",
+        "build": "echo 'Build completed'",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "dependencies": {
+        "@aws-sdk/client-dynamodb": "^3.0.0",
+        "@aws-sdk/lib-dynamodb": "^3.0.0",
+        "cors": "^2.8.5",
+        "dotenv": "^16.0.3",
+        "express": "^4.18.2",
+        "serverless-http": "^3.2.0"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.14",
+        "prettier": "^3.0.0"
+    },
+    "engines": {
+        "node": ">=14.0.0"
+    }
+}
